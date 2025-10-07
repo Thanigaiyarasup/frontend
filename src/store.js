@@ -20,7 +20,10 @@ const reducer = combineReducers({
 
 const store = configureStore({
     reducer,
-    middleware: [thunk]
+    middleware:(getDefaultMiddleware)=>
+        getDefaultMiddleware({
+            serializableCheck:false
+        }),
 })
 
 export default store;
